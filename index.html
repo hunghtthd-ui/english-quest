@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#home">English Quest</a>
+  <nav><a href="#home" id="n-home">Lessons</a><a href="#stars" id="n-stars">My stars</a><a href="#teacher" id="n-teacher">Teacher</a></nav>
+  <button class="chip" id="chip" hidden></button>
+</div></header>
+<div id="app"><p class="main">Loading lessons…</p></div>
+<div class="pop" id="pop" hidden><div class="card" id="popc"></div></div>
+<script src="config.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
