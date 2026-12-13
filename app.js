@@ -11,6 +11,13 @@ fish:`<g ${O}><path d="M70 50 L94 30 L94 70Z" fill="#ff8a3d"/><ellipse cx="46" c
 bird:`<g ${O}><path d="M44 84v8M56 84v8" /><circle cx="50" cy="56" r="28" fill="#ffc93c"/><path d="M50 58 Q66 50 72 66 Q58 74 50 58Z" fill="#f4a340"/><path d="M20 50 L8 56 L20 60Z" fill="#ff6b5b"/></g><circle cx="34" cy="46" r="4" fill="#16324d"/>`,
 frog:`<g ${O}><circle cx="34" cy="30" r="13" fill="#4cc26b"/><circle cx="66" cy="30" r="13" fill="#4cc26b"/><ellipse cx="50" cy="60" rx="38" ry="28" fill="#4cc26b"/></g><circle cx="34" cy="30" r="5" fill="#16324d"/><circle cx="66" cy="30" r="5" fill="#16324d"/><path d="M32 66 Q50 80 68 66" fill="none" stroke="#16324d" stroke-width="3" stroke-linecap="round"/>`,
 bear:`<g ${O}><circle cx="24" cy="26" r="12" fill="#8a5a33"/><circle cx="76" cy="26" r="12" fill="#8a5a33"/><circle cx="50" cy="54" r="32" fill="#8a5a33"/><ellipse cx="50" cy="66" rx="15" ry="11" fill="#e0b78a"/></g><circle cx="38" cy="48" r="4" fill="#16324d"/><circle cx="62" cy="48" r="4" fill="#16324d"/><ellipse cx="50" cy="61" rx="6" ry="4" fill="#16324d"/>`,
+teddy:`<g ${O}><circle cx="30" cy="20" r="10" fill="#b5793f"/><circle cx="70" cy="20" r="10" fill="#b5793f"/><ellipse cx="50" cy="72" rx="24" ry="22" fill="#b5793f"/><circle cx="25" cy="62" r="9" fill="#b5793f"/><circle cx="75" cy="62" r="9" fill="#b5793f"/><circle cx="36" cy="90" r="9" fill="#b5793f"/><circle cx="64" cy="90" r="9" fill="#b5793f"/><circle cx="50" cy="32" r="22" fill="#b5793f"/><ellipse cx="50" cy="41" rx="9" ry="7" fill="#e8c69c"/></g><circle cx="42" cy="27" r="3" fill="#16324d"/><circle cx="58" cy="27" r="3" fill="#16324d"/><ellipse cx="50" cy="38" rx="4" ry="3" fill="#16324d"/>`,
+ball:`<circle cx="50" cy="52" r="34" fill="#ff6b5b" ${O}/><path d="M19 44 Q50 60 81 44 M22 68 Q50 80 79 66" fill="none" stroke="#fff" stroke-width="6"/><circle cx="50" cy="52" r="34" fill="none" ${O}/>`,
+banana:`<path d="M20 28 Q20 82 82 78 Q90 76 86 70 Q42 70 32 26 Z" fill="#ffd23c" ${O}/><path d="M20 28 l-3 -9 l9 3z" fill="#6b4a1e" ${O}/>`,
+doll:`<g ${O}><path d="M40 86v10M60 86v10M37 56 L24 72 M63 56 L76 72"/><path d="M36 50 L64 50 L76 86 L24 86Z" fill="#ff8fc1"/><circle cx="50" cy="32" r="18" fill="#f6d2b0"/><path d="M32 30 Q34 10 50 12 Q66 10 68 30 Q60 20 50 22 Q40 20 32 30Z" fill="#8a5a33"/></g><circle cx="44" cy="34" r="2.5" fill="#16324d"/><circle cx="56" cy="34" r="2.5" fill="#16324d"/><path d="M45 42 Q50 46 55 42" fill="none" stroke="#e5484d" stroke-width="2"/>`,
+cake:`<g ${O}><rect x="18" y="50" width="64" height="34" rx="4" fill="#f7c6d9"/><path d="M18 58 Q26 66 34 58 Q42 66 50 58 Q58 66 66 58 Q74 66 82 58 V50 H18Z" fill="#fff"/><rect x="46" y="28" width="8" height="22" fill="#2f9be6"/></g><path d="M50 12 Q57 20 50 26 Q43 20 50 12Z" fill="#ffc93c"/><circle cx="34" cy="74" r="3" fill="#e5484d"/><circle cx="66" cy="74" r="3" fill="#e5484d"/>`,
+robot:`<g ${O}><path d="M50 8v10M26 58 L14 72 M74 58 L86 72 M40 82v12 M60 82v12"/><circle cx="50" cy="8" r="4" fill="#ff6b5b"/><rect x="30" y="18" width="40" height="28" rx="6" fill="#b7c6d6"/><rect x="26" y="50" width="48" height="32" rx="6" fill="#8fa6bd"/></g><circle cx="42" cy="31" r="4" fill="#16324d"/><circle cx="58" cy="31" r="4" fill="#16324d"/><rect x="42" y="60" width="16" height="10" rx="2" fill="#ffc93c"/>`,
+icecream:`<g ${O}><path d="M34 48 L50 94 L66 48Z" fill="#e0a65c"/><circle cx="40" cy="46" r="10" fill="#f7c6d9"/><circle cx="60" cy="46" r="10" fill="#f7c6d9"/><circle cx="50" cy="36" r="17" fill="#f7c6d9"/></g><circle cx="50" cy="18" r="5" fill="#e5484d" ${O}/>`,
 star:`<path d="M50 6 L62 36 L94 38 L69 58 L78 90 L50 72 L22 90 L31 58 L6 38 L38 36Z" fill="#ffc93c" stroke="#e0a400" stroke-width="3" stroke-linejoin="round"/>`,
 play:`<path d="M30 18 L84 50 L30 82Z" fill="currentColor"/>`
 };
@@ -34,7 +41,7 @@ const SCENE=`<svg viewBox="0 0 400 260" class="scene" role="img" aria-label="A p
 </g></svg>`;
 const SCENE_PARTS={'tree':'tree','left balloon':'b1','middle balloon':'b2','right balloon':'b3','kite':'kite','car':'car','ball':'ball'};
 const PAINT={red:'#e8413a',blue:'#2f7fe0',yellow:'#ffd23c',green:'#3bb35a',orange:'#ff8a2a',purple:'#8e5bd6',pink:'#ff8fc1',brown:'#8a5a33'};
-const TYPE_NAME={choose:'Choose',fill:'Fill in',tfng:'True or false',order:'Word order',lines:'Draw lines',colour:'Colour',shadow:'Say it'};
+const TYPE_NAME={part1:'Listen and draw lines',choose:'Choose',fill:'Fill in',tfng:'True or false',order:'Word order',lines:'Draw lines',colour:'Colour',shadow:'Say it'};
 
 /* ---------- Helpers ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -46,7 +53,8 @@ const isAudio=s=>/\.(mp3|wav|ogg|m4a)$/i.test(String(s).trim());
 const isImage=s=>/\.(png|jpe?g|gif|webp|svg)$/i.test(String(s).trim());
 const media=s=>{s=String(s).trim();return /^https:\/\//.test(s)||s.includes('/')?s:'media/'+s};
 const safeSrc=s=>{const m=media(s);return /^(https:\/\/|media\/|[\w-]+\/)/.test(m)&&!/["'<>\s]/.test(m)?m:''};
-const thing=o=>{if(isImage(o)){const src=safeSrc(o);return src?`<img src="${esc(src)}" alt="${esc(o.replace(/\.\w+$/,'').replace(/[-_]/g,' '))}">`:esc(o)}if(P[norm(o)]&&AVATARS.includes(norm(o)))return pic(norm(o));return esc(o)};
+const thing=o=>{if(isImage(o)){const src=safeSrc(o);return src?`<img src="${esc(src)}" alt="${esc(o.replace(/\.\w+$/,'').replace(/[-_]/g,' '))}">`:esc(o)}const k=picKey(o);if(k)return pic(k);return esc(o)};
+const picKey=o=>{const k=norm(o).replace(/^(a|an|the) /,'').replace(/\s/g,'').replace(/^teddybear$/,'teddy');return P[k]&&!['star','play'].includes(k)?k:''};
 const label=o=>esc(String(o).replace(/\.\w+$/,'').replace(/[-_]/g,' '));
 
 /* ---------- Saved data on this device ---------- */
@@ -69,6 +77,7 @@ const typeOf=t=>{t=norm(t).replace(/\s/g,'');
   if(/^(lines|drawlines|match|matching|listenanddrawlines)$/.test(t))return'lines';
   if(/^(colou?r|listenandcolou?r)$/.test(t))return'colour';
   if(/^(shadow|shadowing|sayit|repeat|repeatafter)$/.test(t))return'shadow';
+  if(/^(part1|starterspart1|startersp1|picturelines|drawlinestopicture)$/.test(t))return'part1';
   return'';};
 function buildLessons(rows){
   const lessons=[],problems=[],byKey={};
@@ -96,6 +105,11 @@ function buildLessons(rows){
     else if(t==='lines'){const pairs=split(ch||ans).map(p=>p.split('=').map(x=>x.trim()));if(pairs.length<2||pairs.some(p=>p.length!==2||!p[0]||!p[1])){bad('write the pairs in Choices like: Tom = dog.png | Anna = fish.png');return}const right=shuffle(pairs.map(p=>p[1]));ex={type:'lines',say,audio,q:q||'Listen and draw lines.',left:pairs.map(p=>p[0]),right,answer:pairs.map(p=>right.indexOf(p[1]))}}
     else if(t==='colour'){const targets={};let ok=true;split(ans||ch).forEach(p=>{const [thingName,col]=p.split('=').map(x=>norm(x||''));const id=SCENE_PARTS[thingName.replace(/^the /,'')];if(!id||!PAINT[col]){ok=false;bad(`I can't use "${p}". Things: ${Object.keys(SCENE_PARTS).join(', ')}. Colours: ${Object.keys(PAINT).join(', ')}.`)}else targets[id]=col});if(!ok||!Object.keys(targets).length){if(ok)bad('write what to colour in Answer, like: car = blue | kite = green');return}ex={type:'colour',say,audio,q:q||'Listen and colour.',targets}}
     else if(t==='shadow'){const lines=split(say).filter(l=>!isAudio(l));if(!lines.length){bad('write the lines to say in Listen, split by |');return}ex={type:'shadow',q:q||'Listen and say it after the voice.',lines}}
+    else if(t==='part1'){const room=ROOMS[norm(q||'bedroom')];if(!room){bad(`I don't have a picture called "${q}". Pictures: ${Object.keys(ROOMS).join(', ')}.`);return}
+      const objects=[];let okp=true;split(ch).forEach(p=>{const ex1=/\(example\)/i.test(p);p=p.replace(/\(example\)/i,'').trim();const [name,place]=p.split('=').map(x=>(x||'').trim());if(!place){objects.push({name,zone:null});return}const z=zoneFor(room,place);if(!z){okp=false;bad(`I can't find "${place}" in the ${norm(q||'bedroom')} picture. Places: ${room.zones.map(z=>z.words.join(' and ')).join(', ')}.`);return}objects.push({name,zone:z.id,example:ex1})});
+      if(!okp)return;if(objects.length<3){bad('list the objects in Choices, like: teddy = on the bed (example) | ball = under the chair | cake');return}
+      const sc=audio?{all:[],segs:[]}:parseScript(say);
+      ex={type:'part1',say,audio,q:'Listen and draw lines.',scene:norm(q||'bedroom'),objects,script:sc}}
     if(ex){ex.row=row;L.exercises.push(ex)}
   });
   return{lessons:lessons.filter(l=>l.exercises.length),problems};
@@ -128,12 +142,12 @@ async function flush(){
 
 /* ---------- Sound: device voice or your own recording ---------- */
 const synth=window.speechSynthesis||null;
-let voices=[],player=null;
+let voices=[],player=null,playTok=0;
 const score=v=>{let s=0;const n=v.name;if(/^en[-_]GB/i.test(v.lang))s+=2;if(/^en/i.test(v.lang))s+=4;if(/natural|neural/i.test(n))s+=6;if(/online/i.test(n))s+=3;if(/enhanced|premium/i.test(n))s+=4;if(/google/i.test(n))s+=2;if(/samantha|daniel|serena|karen|moira|libby|sonia|aria|jenny/i.test(n))s+=2;if(/fred|albert|bad news|bahh|bells|boing|bubbles|cellos|whisper|zarvox|trinoids|jester|organ|superstar|wobble|junior|ralph|kathy/i.test(n))s-=20;return s};
 const loadVoices=()=>{if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>score(b)-score(a))};
 if(synth){loadVoices();synth.onvoiceschanged=()=>{loadVoices();document.querySelectorAll('.voice').forEach(fillVoices)}}
 const pickVoice=()=>voices.find(v=>v.name===S.voice)||voices[0]||null;
-function stopSound(){if(synth)synth.cancel();if(player){player.pause();player=null}}
+function stopSound(){playTok++;if(synth)synth.cancel();if(player){player.pause();player=null}}
 function speak(text,rate){
   stopSound();if(!synth)return;
   const parts=String(text).match(/[^.!?]+[.!?]*/g)||[text];const v=pickVoice();
@@ -142,6 +156,14 @@ function speak(text,rate){
 function playFile(src,rate){stopSound();player=new Audio(src);player.playbackRate=rate||S.rate;player.preservesPitch=true;player.play().catch(()=>{})}
 function fillVoices(sel){sel.innerHTML='<option value="">Best voice (automatic)</option>'+voices.map(v=>`<option value="${esc(v.name)}"${v.name===S.voice?' selected':''}>${esc(v.name.replace(/Microsoft |Google /,''))}</option>`).join('')}
 function audioBar(ex){
+  if(ex.type==='part1'&&!ex.audio){
+    const box=document.createElement('div');box.className='audio';
+    if(!synth){box.innerHTML='<span class="nosound">This device can\'t play the voice. Ask your teacher to read it.</span>';return box}
+    box.innerHTML=`<button class="play" data-s="all">${pic('play')}Play the test</button>${ex.script.segs.map((g,i)=>`<button data-s="${i}">${g.label==='Example'?'Example':'Number '+esc(g.label)}</button>`).join('')}<button data-s="stop">Stop</button><label>Speed <input type="range" min="0.5" max="1.3" step="0.1" value="${S.rate}" aria-label="Speed"></label>`;
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(k==='stop')return stopSound();playLines(k==='all'?ex.script.all:ex.script.segs[+k].lines)});
+    box.querySelector('input').oninput=e=>{S.rate=+e.target.value;save()};
+    return box;
+  }
   const box=document.createElement('div');box.className='audio';
   if(!ex.audio&&!synth){box.innerHTML='<span class="nosound">This device can\'t play the voice. Ask your teacher to read it.</span>';return box}
   box.innerHTML=`<button class="play" data-r="">${pic('play')}Listen</button><button data-r="0.7">Slow</button><label>Speed <input type="range" min="0.5" max="1.3" step="0.1" value="${S.rate}" aria-label="Speed"></label>${ex.audio?'':'<label>Voice <select class="voice" aria-label="Voice"></select></label>'}`;
@@ -235,6 +257,96 @@ shadow(ex){
 }
 };
 
+
+/* ---------- Starters Part 1: listen and draw lines to a picture ---------- */
+const BEDROOM=`<svg viewBox="0 0 600 380" class="room" role="img" aria-label="A bedroom with a cupboard, a window, a chair, a box, a lamp, a bed, a rug and a bookcase">
+<rect width="600" height="250" fill="#fdf1dc"/><rect y="250" width="600" height="130" fill="#e9bd86"/>
+<path d="M0 290H600M0 335H600" stroke="#d4a46c" stroke-width="2"/>
+<g stroke="#16324d" stroke-width="3" stroke-linejoin="round">
+<rect x="18" y="80" width="112" height="225" rx="4" fill="#c98b52"/><path d="M74 84V301" /><circle cx="64" cy="190" r="4" fill="#16324d"/><circle cx="84" cy="190" r="4" fill="#16324d"/>
+<rect x="195" y="45" width="100" height="105" fill="#bfe6ff"/><path d="M245 45V150M195 97H295"/>
+<rect x="330" y="40" width="54" height="42" fill="#fff"/><path d="M336 76 L350 58 L362 70 L370 62 L378 76Z" fill="#9fd97e" stroke-width="2"/>
+<rect x="472" y="40" width="112" height="210" fill="#a86c3c"/><path d="M472 92H584M472 144H584M472 196H584"/>
+<rect x="482" y="62" width="10" height="30" fill="#ff6b5b" stroke-width="2"/><rect x="494" y="58" width="10" height="34" fill="#2f9be6" stroke-width="2"/><rect x="506" y="66" width="10" height="26" fill="#ffc93c" stroke-width="2"/><rect x="540" y="112" width="12" height="32" fill="#3bb35a" stroke-width="2"/><rect x="554" y="116" width="10" height="28" fill="#8e5bd6" stroke-width="2"/><rect x="490" y="168" width="12" height="28" fill="#ff8a2a" stroke-width="2"/>
+<path d="M356 150V300"/><ellipse cx="356" cy="302" rx="24" ry="6" fill="#16324d"/><polygon points="326,150 386,150 374,104 338,104" fill="#ffd45c"/>
+<ellipse cx="470" cy="360" rx="100" ry="14" fill="#8e5bd6"/>
+<rect x="390" y="270" width="200" height="56" rx="6" fill="#6aa9e8"/><path d="M398 326v20M582 326v20"/><rect x="578" y="208" width="18" height="140" rx="4" fill="#a86c3c"/><ellipse cx="548" cy="264" rx="28" ry="12" fill="#fff"/>
+<path d="M155 228h56v62h-56z" fill="#ff8a2a"/><rect x="148" y="288" width="70" height="12" fill="#ff8a2a"/><path d="M154 300v58M212 300v58"/>
+<path d="M236 312h86v52h-86z" fill="#ff6b5b"/><path d="M236 312 l-14 -20 h86 l14 20" fill="#ff9d91"/>
+</g></svg>`;
+const ROOMS={bedroom:{svg:BEDROOM,w:600,h:380,zones:[
+ {id:'bed',words:['bed'],x:390,y:236,w:186,h:70},
+ {id:'bookcase',words:['bookcase'],x:466,y:30,w:124,h:200},
+ {id:'cupboard',words:['cupboard'],x:8,y:76,w:136,h:300},
+ {id:'chair',words:['chair'],x:146,y:224,w:76,h:142},
+ {id:'lampwindow',words:['lamp','window'],x:296,y:150,w:52,h:150},
+ {id:'box',words:['box'],x:224,y:288,w:104,h:82},
+ {id:'window',words:['window'],x:192,y:42,w:106,h:112},
+ {id:'lamp',words:['lamp'],x:322,y:100,w:68,h:56},
+ {id:'rug',words:['rug'],x:372,y:346,w:200,h:34},
+ {id:'picture',words:['picture'],x:326,y:36,w:62,h:50}
+]}};
+function zoneFor(room,phrase){const w=norm(phrase).split(' ');let best=null,bn=0;for(const z of room.zones){if(z.words.every(k=>w.includes(k))&&z.words.length>bn){best=z;bn=z.words.length}}return best}
+function zoneAt(room,x,y){return room.zones.find(z=>x>=z.x&&x<=z.x+z.w&&y>=z.y&&y<=z.y+z.h)||null}
+function parseScript(text){
+  const raw=String(text).split(/\n|\|/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(MAN|GIRL|BOY|WOMAN|NARRATOR)\s*:\s*(.*)$/i);return m?{role:m[1].toUpperCase(),text:m[2]}:{role:'GIRL',text:l}}).filter(l=>l.text&&!/^\[.*\]$/.test(l.text));
+  const isNum=t=>/^(number\s*)?\d+\.?$/i.test(t.trim());
+  const isCue=t=>isNum(t)||/^(can you see|now listen|that is the end)/i.test(t);
+  const segs=[];let cur=null;
+  raw.forEach(l=>{if(/there is one example/i.test(l.text)){cur={label:'Example',lines:[]};segs.push(cur);return}
+    if(isNum(l.text)){cur={label:l.text.replace(/\D/g,''),lines:[l]};segs.push(cur);return}
+    if(isCue(l.text)){cur=null;return}if(cur)cur.lines.push(l)});
+  const items=segs.filter(s=>s.label!=='Example');
+  const seq=[];let prev=null;
+  raw.forEach(l=>{
+    if(prev&&isCue(l.text))seq.push({pause:prev.role==='MAN'?5000:1500});
+    seq.push(l);
+    if(/there is one example/i.test(l.text))seq.push({pause:1500});
+    if(/listen to part \d again/i.test(l.text)){seq.push({pause:2000});items.forEach((s,k)=>{s.lines.forEach(x=>seq.push(x));seq.push({pause:5000})})}
+    prev=l});
+  return{all:seq,segs:segs.filter(s=>s.lines.length)};
+}
+const MALE=/\b(daniel|david|guy|george|ryan|thomas|arthur|oliver|male|mark|james|brian|matthew|christopher|eric|roger|aaron|tom|alex|gordon|lee|rishi|william)\b/i;
+const FEMALE=/\b(samantha|serena|sonia|libby|aria|jenny|karen|moira|kate|susan|zira|hazel|female|tessa|fiona|victoria|allison|ava|emma|amy|joanna|salli|kimberly|ivy|natasha|catherine|martha|stephanie|maisie|olivia)\b/i;
+function voiceFor(role){const m=role==='MAN'||role==='BOY';const want=m?MALE:FEMALE,not=m?FEMALE:MALE;return voices.find(v=>want.test(v.name)&&!not.test(v.name))||null}
+function playLines(lines,rate){
+  stopSound();if(!synth)return;const tok=playTok;let i=0;
+  const vm=voiceFor('MAN'),vg=voiceFor('GIRL'),fb=pickVoice();
+  const next=()=>{if(tok!==playTok||i>=lines.length)return;const L=lines[i++];
+    if(L.pause){setTimeout(next,L.pause);return}
+    const u=new SpeechSynthesisUtterance(L.text);const man=L.role==='MAN'||L.role==='BOY';const v=(man?vm:vg)||fb;
+    if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
+    if(!(man?vm:vg))u.pitch=man?0.7:1.35;
+    u.rate=rate||S.rate;u.onend=()=>setTimeout(next,500);u.onerror=()=>setTimeout(next,300);synth.speak(u)};
+  next();
+}
+TYPES.part1=function(ex,ctx){
+  const room=ROOMS[ex.scene];
+  const el=document.createElement('div');el.className='p1';
+  const btn=(o,i)=>`<button class="obj${o.example?' exo':''}" data-i="${i}" aria-label="${label(o.name)}"${o.example?' disabled':''}>${thing(o.name)}</button>`;
+  const top=ex.objects.slice(0,3),bot=ex.objects.slice(3);
+  el.innerHTML=`<svg class="wire" aria-hidden="true"></svg><div class="orow" style="--n:${top.length}">${top.map((o,i)=>btn(o,i)).join('')}</div><div class="frame">${room.svg}</div><div class="orow" style="--n:${bot.length}">${bot.map((o,i)=>btn(o,i+3)).join('')}</div>`;
+  const wire=el.querySelector('.wire'),roomEl=el.querySelector('.room'),objs=[...el.querySelectorAll('.obj')];
+  const ends=ex.objects.map(o=>{if(!o.example)return null;const z=room.zones.find(z=>z.id===o.zone);return z?{x:z.x+z.w/2,y:z.y+z.h/2}:null});
+  let cls=ex.objects.map(o=>o.example?'ex':''),sel=null,locked=false;
+  const draw=()=>{const b=el.getBoundingClientRect(),r=roomEl.getBoundingClientRect();
+    wire.innerHTML=ends.map((p,i)=>{if(!p)return'';const a=objs[i].getBoundingClientRect();const x1=a.left+a.width/2-b.left,y1=(i<3?a.bottom:a.top)-b.top,x2=r.left+p.x/room.w*r.width-b.left,y2=r.top+p.y/room.h*r.height-b.top;return`<line class="${cls[i]}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle class="${cls[i]}" cx="${x2}" cy="${y2}" r="6"/>`}).join('');
+    objs.forEach((o,i)=>o.classList.toggle('sel',i===sel))};
+  objs.forEach((o,i)=>o.onclick=()=>{if(locked)return;if(sel===i&&ends[i]){ends[i]=null;cls[i]='';sel=null}else sel=i;draw()});
+  roomEl.addEventListener('click',e=>{if(locked||sel===null)return;const r=roomEl.getBoundingClientRect();ends[sel]={x:(e.clientX-r.left)/r.width*room.w,y:(e.clientY-r.top)/r.height*room.h};cls[sel]='';sel=null;draw()});
+  if(window.ResizeObserver){const p1Obs=new ResizeObserver(draw);p1Obs.observe(el)}
+  el.querySelectorAll('img').forEach(i=>i.addEventListener('load',draw));
+  setTimeout(draw,50);
+  const tested=ex.objects.map((o,i)=>i).filter(i=>!ex.objects[i].example);
+  return{el,check(){
+    const drawn=tested.filter(i=>ends[i]).length,need=ex.objects.filter(o=>!o.example&&o.zone).length;
+    if(drawn<need)return null;
+    let ok=true;
+    tested.forEach(i=>{const o=ex.objects[i];if(!ends[i]){if(!o.zone)return;ok=false;return}const z=zoneAt(room,ends[i].x,ends[i].y);const g=!!o.zone&&z&&(z.id===o.zone);cls[i]=g?'ok':'no';if(!g)ok=false});
+    draw();return ok},
+   reveal(){locked=true;sel=null;ex.objects.forEach((o,i)=>{if(o.example)return;if(o.zone){const z=room.zones.find(z=>z.id===o.zone);ends[i]={x:z.x+z.w/2,y:z.y+z.h/2};cls[i]='ok'}else{ends[i]=null}});draw()}};
+};
+
 /* ---------- Pages ---------- */
 function setNav(v){['home','stars','teacher'].forEach(n=>document.getElementById('n-'+n).classList.toggle('on',n===v));const c=document.getElementById('chip'),m=me();c.hidden=!m;if(m)c.innerHTML=pic(m.pic)+esc(m.name)}
 function myLessons(){const m=me();if(!m||!m.cls||!DATA.classes.length)return DATA.lessons;const c=DATA.classes.find(x=>x.Class===m.cls);const books=c?split(c.Books,','):[];return books.length?DATA.lessons.filter(l=>books.some(b=>norm(b)===norm(l.book))):DATA.lessons}
@@ -284,7 +396,7 @@ function whoFlow(box,done){
 /* ---------- Lesson player ---------- */
 let run=null;
 function startLesson(id){run={lesson:DATA.lessons.find(l=>l.id===id),i:0,stars:[]};if(!run.lesson){run=null;return}showEx();window.scrollTo(0,0)}
-function howText(ex){return{choose:'Listen, then tap the right answer.',fill:'Listen, then type in the box.',tfng:'Listen, then tap an answer for each sentence.',order:'Listen, then tap the words in the right order. Tap a word again to take it back.',lines:'Listen. Tap something on the left, then tap its match on the right to draw a line.',colour:'Listen. Tap a colour, then tap the thing in the picture.',shadow:'Listen to each line and say it out loud.'}[ex.type]}
+function howText(ex){return{choose:'Listen, then tap the right answer.',fill:'Listen, then type in the box.',tfng:'Listen, then tap an answer for each sentence.',order:'Listen, then tap the words in the right order. Tap a word again to take it back.',lines:'Listen. Tap something on the left, then tap its match on the right to draw a line.',colour:'Listen. Tap a colour, then tap the thing in the picture.',shadow:'Listen to each line and say it out loud.',part1:'Listen. Tap a thing outside the picture, then tap where it goes in the picture to draw a line. Tap the thing twice to take the line away. The first line is the example.'}[ex.type]}
 function showEx(){
   const L=run.lesson,ex=L.exercises[run.i],n=L.exercises.length;
   app.innerHTML=`<div class="main"><div class="prog"><button id="quit">Lessons</button><div class="bar"><i style="width:${run.i/n*100}%"></i></div><b>${run.i+1} of ${n}</b></div><section class="card ex"><span class="tag">${TYPE_NAME[ex.type]}</span><h2>${esc(ex.q)}</h2><p class="how">${howText(ex)}</p><div id="aud"></div><div id="body"></div><div class="foot"><span class="msg" id="msg" aria-live="polite"></span><button class="check" id="chk">${ex.type==='shadow'?'Done':'Check'}</button><button class="next" id="nx" hidden>${run.i+1<n?'Next':'Finish'}</button></div></section></div>`;

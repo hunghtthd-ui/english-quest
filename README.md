@@ -16,9 +16,12 @@ One row is one exercise. Rows with the same Book, Unit and Lesson make one lesso
 | order | the sentence to read | | | the sentence (only needed with a sound file) |
 | lines | words to read or sound file | | `Tom = dog.png \| Anna = fish.png` | |
 | colour | words to read or sound file | | | `left balloon = red \| car = blue` (things: tree, left balloon, middle balloon, right balloon, kite, car, ball) |
+| part1 | the whole script, one line each, starting MAN: or GIRL: (or a sound file) | the picture: `bedroom` | `teddy = on the bed (example) \| ball = under the chair \| ice cream` (the one with no place is the extra) | |
 | say it | the lines to repeat, split by `\|` | | | |
 
 Rows next to each other with the same Listen text and a true/false type are shown together on one screen.
+
+**part1** is the Starters Listening Part 1 task: 7 things around a picture, an example line already drawn, 5 lines for the child to draw and one extra that isn't used. The site adds the pauses and plays the items again by itself. Places in the bedroom: bed, bookcase, cupboard, chair, box, between the lamp and the window, window, lamp, rug, picture.
 
 If a row has a mistake, the site skips it and the Teacher page lists the row number and what to fix.
 

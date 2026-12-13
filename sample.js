@@ -1,9 +1,37 @@
 /* Sample lessons, written exactly like rows in the "Lessons" tab of the Google Sheet.
    Used only when the site isn't connected to a sheet yet. */
 window.EQ_SAMPLE = {
-  classes: [{Class: 'Sample class', Books: 'Sample book'}],
+  classes: [{Class: 'Sample class', Books: 'Starters practice, Sample book'}],
   students: [],
   lessons: [
+    {Book:'Starters practice',Unit:'',Lesson:'1',Title:'Part 1: In the bedroom',Level:'Starters',Type:'part1',Listen:`GIRL: Hello. This is the Starters Listening Test.
+GIRL: Part 1. Look at Part 1. Now look at the picture. Listen and look. There is one example.
+MAN: The teddy is on the bed.
+GIRL: Pardon? Where?
+MAN: The teddy is on the bed.
+GIRL: Can you see the line? This is an example. Now you listen and draw lines.
+GIRL: 1
+MAN: The ball is under the chair.
+GIRL: Sorry?
+MAN: The ball is under the chair.
+GIRL: 2
+MAN: The banana is in the box.
+GIRL: Pardon? What's in the box?
+MAN: The banana.
+GIRL: 3
+MAN: The doll is in front of the cupboard.
+GIRL: Where?
+MAN: In front of the cupboard.
+GIRL: 4
+MAN: The cake is on the bookcase.
+GIRL: Where's the cake?
+MAN: On the bookcase.
+GIRL: 5
+MAN: The robot is between the lamp and the window.
+GIRL: Where?
+MAN: Between the lamp and the window.
+GIRL: Now listen to Part 1 again.
+GIRL: That is the end of Part 1.`,Question:'bedroom',Choices:'teddy = on the bed (example) | cake = on the bookcase | robot = between the lamp and the window | banana = in the box | ice cream | doll = in front of the cupboard | ball = under the chair',Answer:''},
     {Book:'Sample book',Unit:'1',Lesson:'1',Title:'Pets and animals',Level:'Starters',Type:'choose',Listen:'What is it? It is small and yellow. It can fly and sing.',Question:'Which animal is it?',Choices:'cat | bird | fish',Answer:'bird'},
     {Book:'Sample book',Unit:'1',Lesson:'1',Title:'',Level:'',Type:'lines',Listen:'Tom has got a dog. Anna has got a fish. And Ben? Ben has got a cat.',Question:'Who has got which pet?',Choices:'Tom = dog | Anna = fish | Ben = cat',Answer:''},
     {Book:'Sample book',Unit:'1',Lesson:'1',Title:'',Level:'',Type:'true false',Listen:'My name is Lucy. I have got a big brown dog. His name is Max. Max likes running in the park.',Question:'Lucy has got a dog.',Choices:'',Answer:'true'},
