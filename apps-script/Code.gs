@@ -27,7 +27,7 @@ function setup() {
   const les = ss.getSheetByName('Lessons');
   if (les.getLastRow() === 1) les.getRange(2, 1, START_LESSONS.length, 10).setValues(START_LESSONS);
   const cls = ss.getSheetByName('Classes');
-  if (cls.getLastRow() === 1) cls.appendRow(['Sample class', 'Starters practice, Sample book']);
+  if (cls.getLastRow() === 1) cls.appendRow(['Sample class', 'Starters practice']);
   ss.getSheetByName('Results').getRange('J:J').setNumberFormat('0%');
   let prog = ss.getSheetByName('Progress');
   if (!prog) {
@@ -75,22 +75,7 @@ function clean_(s) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
-// The lessons the site starts with: the bedroom Part 1 test and one of each exercise type.
+// The lessons the site starts with: the bedroom Part 1 test and the bedroom Part 1 test.
 const START_LESSONS = [
   ["Starters practice","","1","Part 1: In the bedroom","Starters","part1","bedroom/audio/","bedroom","teddy = on the bed (example) | cake = on the bookcase | robot = between the lamp and the window | banana = in the box | ice cream | doll = in front of the cupboard | ball = under the chair",""],
-  ["Sample book","1","1","Pets and animals","Starters","choose","What is it? It is small and yellow. It can fly and sing.","Which animal is it?","cat | bird | fish","bird"],
-  ["Sample book","1","1","","","lines","Tom has got a dog. Anna has got a fish. And Ben? Ben has got a cat.","Who has got which pet?","Tom = dog | Anna = fish | Ben = cat",""],
-  ["Sample book","1","1","","","true false","My name is Lucy. I have got a big brown dog. His name is Max. Max likes running in the park.","Lucy has got a dog.","","true"],
-  ["Sample book","1","1","","","true false","My name is Lucy. I have got a big brown dog. His name is Max. Max likes running in the park.","Max is small.","","false"],
-  ["Sample book","1","1","","","choose","Sam is seven years old. His sister is five.","How old is Sam?","five | six | seven","seven"],
-  ["Sample book","1","2","Colours in the park","Starters","colour","Look at the park. Colour the balloon on the left red. Colour the middle balloon yellow. Now the car. The car is blue. Can you see the kite? Colour the kite green.","Listen and colour.","","left balloon = red | middle balloon = yellow | car = blue | kite = green"],
-  ["Sample book","1","2","","","fill","The cat is in the box.","The cat is ___ the box.","","in"],
-  ["Sample book","1","2","","","fill","I have got two red apples and a green pear.","I have got ___ red apples and a ___ pear.","","two / 2 ; green"],
-  ["Sample book","1","2","","","order","I like playing with my red ball.","","",""],
-  ["Sample book","2","1","My day","Movers","true false not given","Hi, I am Ben. I get up at seven o'clock. I have eggs for breakfast. Then I go to school by bus with my sister.","Ben gets up at seven o'clock.","","true"],
-  ["Sample book","2","1","","","true false not given","Hi, I am Ben. I get up at seven o'clock. I have eggs for breakfast. Then I go to school by bus with my sister.","Ben walks to school.","","false"],
-  ["Sample book","2","1","","","true false not given","Hi, I am Ben. I get up at seven o'clock. I have eggs for breakfast. Then I go to school by bus with my sister.","Ben's sister is ten years old.","","not given"],
-  ["Sample book","2","1","","","dictation","We go to school by bus.","","",""],
-  ["Sample book","2","1","","","order","After school I do my homework.","","",""],
-  ["Sample book","2","1","","","say it","I get up at seven o'clock. | I have breakfast with my family. | Then I go to school.","","",""]
 ];
