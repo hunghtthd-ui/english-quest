@@ -21,7 +21,7 @@ One row is one exercise. Rows with the same Book, Unit and Lesson make one lesso
 
 Rows next to each other with the same Listen text and a true/false type are shown together on one screen.
 
-**part1** is the Starters Listening Part 1 task: 7 things around a picture, an example line already drawn, 5 lines for the child to draw and one extra that isn't used. The site adds the pauses and plays the items again by itself. Places in the bedroom: bed, bookcase, cupboard, chair, box, between the lamp and the window, window, lamp, rug, picture.
+**part1** is the Starters Listening Part 1 task: 7 things around a picture, an example line already drawn, 5 lines for the child to draw and one extra that isn't used. The site adds the pauses and plays the items again by itself. Places in the bedroom: bed, bookcase, cupboard, chair, box, between the lamp and the window, window, lamp, rug. The bedroom picture was made in Gemini; the room and the seven things (teddy, cake, robot, banana, ice cream, doll, ball) are cut out of it and kept in `media/bedroom`, with the whole picture saved as `original.png`.
 
 If a row has a mistake, the site skips it and the Teacher page lists the row number and what to fix.
 

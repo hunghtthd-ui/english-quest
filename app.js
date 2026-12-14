@@ -259,32 +259,19 @@ shadow(ex){
 
 
 /* ---------- Starters Part 1: listen and draw lines to a picture ---------- */
-const BEDROOM=`<svg viewBox="0 0 600 380" class="room" role="img" aria-label="A bedroom with a cupboard, a window, a chair, a box, a lamp, a bed, a rug and a bookcase">
-<rect width="600" height="250" fill="#fdf1dc"/><rect y="250" width="600" height="130" fill="#e9bd86"/>
-<path d="M0 290H600M0 335H600" stroke="#d4a46c" stroke-width="2"/>
-<g stroke="#16324d" stroke-width="3" stroke-linejoin="round">
-<rect x="18" y="80" width="112" height="225" rx="4" fill="#c98b52"/><path d="M74 84V301" /><circle cx="64" cy="190" r="4" fill="#16324d"/><circle cx="84" cy="190" r="4" fill="#16324d"/>
-<rect x="195" y="45" width="100" height="105" fill="#bfe6ff"/><path d="M245 45V150M195 97H295"/>
-<rect x="330" y="40" width="54" height="42" fill="#fff"/><path d="M336 76 L350 58 L362 70 L370 62 L378 76Z" fill="#9fd97e" stroke-width="2"/>
-<rect x="472" y="40" width="112" height="210" fill="#a86c3c"/><path d="M472 92H584M472 144H584M472 196H584"/>
-<rect x="482" y="62" width="10" height="30" fill="#ff6b5b" stroke-width="2"/><rect x="494" y="58" width="10" height="34" fill="#2f9be6" stroke-width="2"/><rect x="506" y="66" width="10" height="26" fill="#ffc93c" stroke-width="2"/><rect x="540" y="112" width="12" height="32" fill="#3bb35a" stroke-width="2"/><rect x="554" y="116" width="10" height="28" fill="#8e5bd6" stroke-width="2"/><rect x="490" y="168" width="12" height="28" fill="#ff8a2a" stroke-width="2"/>
-<path d="M356 150V300"/><ellipse cx="356" cy="302" rx="24" ry="6" fill="#16324d"/><polygon points="326,150 386,150 374,104 338,104" fill="#ffd45c"/>
-<ellipse cx="470" cy="360" rx="100" ry="14" fill="#8e5bd6"/>
-<rect x="390" y="270" width="200" height="56" rx="6" fill="#6aa9e8"/><path d="M398 326v20M582 326v20"/><rect x="578" y="208" width="18" height="140" rx="4" fill="#a86c3c"/><ellipse cx="548" cy="264" rx="28" ry="12" fill="#fff"/>
-<path d="M155 228h56v62h-56z" fill="#ff8a2a"/><rect x="148" y="288" width="70" height="12" fill="#ff8a2a"/><path d="M154 300v58M212 300v58"/>
-<path d="M236 312h86v52h-86z" fill="#ff6b5b"/><path d="M236 312 l-14 -20 h86 l14 20" fill="#ff9d91"/>
-</g></svg>`;
-const ROOMS={bedroom:{svg:BEDROOM,w:600,h:380,zones:[
- {id:'bed',words:['bed'],x:390,y:236,w:186,h:70},
- {id:'bookcase',words:['bookcase'],x:466,y:30,w:124,h:200},
- {id:'cupboard',words:['cupboard'],x:8,y:76,w:136,h:300},
- {id:'chair',words:['chair'],x:146,y:224,w:76,h:142},
- {id:'lampwindow',words:['lamp','window'],x:296,y:150,w:52,h:150},
- {id:'box',words:['box'],x:224,y:288,w:104,h:82},
- {id:'window',words:['window'],x:192,y:42,w:106,h:112},
- {id:'lamp',words:['lamp'],x:322,y:100,w:68,h:56},
- {id:'rug',words:['rug'],x:372,y:346,w:200,h:34},
- {id:'picture',words:['picture'],x:326,y:36,w:62,h:50}
+const ROOMS={bedroom:{svg:`<svg viewBox="0 0 1006 418" class="room" role="img" aria-label="A bedroom with a cupboard, a chair, a box, a window, a lamp, a bookcase, a bed and a rug"><image href="media/bedroom/room.jpg" width="1006" height="418"/></svg>`,w:1006,h:418,
+ pics:{teddy:'media/bedroom/teddy.png',cake:'media/bedroom/cake.png',robot:'media/bedroom/robot.png',banana:'media/bedroom/banana.png',icecream:'media/bedroom/icecream.png',doll:'media/bedroom/doll.png',ball:'media/bedroom/ball.png'},
+ zones:[
+ {id:'lampwindow',words:['lamp','window'],x:585,y:60,w:47,h:270},
+ {id:'lampwindow',words:['lamp','window'],x:462,y:255,w:178,h:80},
+ {id:'cupboard',words:['cupboard'],x:0,y:60,w:215,h:358},
+ {id:'chair',words:['chair'],x:222,y:205,w:108,h:160},
+ {id:'box',words:['box'],x:332,y:250,w:130,h:108},
+ {id:'window',words:['window'],x:400,y:60,w:200,h:185},
+ {id:'lamp',words:['lamp'],x:600,y:125,w:80,h:210},
+ {id:'bookcase',words:['bookcase'],x:685,y:70,w:155,h:202},
+ {id:'bed',words:['bed'],x:668,y:215,w:318,h:185},
+ {id:'rug',words:['rug'],x:560,y:330,w:300,h:85}
 ]}};
 function zoneFor(room,phrase){const w=norm(phrase).split(' ');let best=null,bn=0;for(const z of room.zones){if(z.words.every(k=>w.includes(k))&&z.words.length>bn){best=z;bn=z.words.length}}return best}
 function zoneAt(room,x,y){return room.zones.find(z=>x>=z.x&&x<=z.x+z.w&&y>=z.y&&y<=z.y+z.h)||null}
@@ -323,7 +310,8 @@ function playLines(lines,rate){
 TYPES.part1=function(ex,ctx){
   const room=ROOMS[ex.scene];
   const el=document.createElement('div');el.className='p1';
-  const btn=(o,i)=>`<button class="obj${o.example?' exo':''}" data-i="${i}" aria-label="${label(o.name)}"${o.example?' disabled':''}>${thing(o.name)}</button>`;
+  const art=o=>{const k=picKey(o.name)||norm(o.name).replace(/\s/g,'');return room.pics&&room.pics[k]?`<img src="${room.pics[k]}" alt="">`:thing(o.name)};
+  const btn=(o,i)=>`<button class="obj${o.example?' exo':''}" data-i="${i}" aria-label="${label(o.name)}"${o.example?' disabled':''}>${art(o)}</button>`;
   const top=ex.objects.slice(0,3),bot=ex.objects.slice(3);
   el.innerHTML=`<svg class="wire" aria-hidden="true"></svg><div class="orow" style="--n:${top.length}">${top.map((o,i)=>btn(o,i)).join('')}</div><div class="frame">${room.svg}</div><div class="orow" style="--n:${bot.length}">${bot.map((o,i)=>btn(o,i+3)).join('')}</div>`;
   const wire=el.querySelector('.wire'),roomEl=el.querySelector('.room'),objs=[...el.querySelectorAll('.obj')];
