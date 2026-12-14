@@ -108,8 +108,9 @@ function buildLessons(rows){
     else if(t==='part1'){const room=ROOMS[norm(q||'bedroom')];if(!room){bad(`I don't have a picture called "${q}". Pictures: ${Object.keys(ROOMS).join(', ')}.`);return}
       const objects=[];let okp=true;split(ch).forEach(p=>{const ex1=/\(example\)/i.test(p);p=p.replace(/\(example\)/i,'').trim();const [name,place]=p.split('=').map(x=>(x||'').trim());if(!place){objects.push({name,zone:null});return}const z=zoneFor(room,place);if(!z){okp=false;bad(`I can't find "${place}" in the ${norm(q||'bedroom')} picture. Places: ${room.zones.map(z=>z.words.join(' and ')).join(', ')}.`);return}objects.push({name,zone:z.id,example:ex1})});
       if(!okp)return;if(objects.length<3){bad('list the objects in Choices, like: teddy = on the bed (example) | ball = under the chair | cake');return}
-      const sc=audio?{all:[],segs:[]}:parseScript(say);
-      ex={type:'part1',say,audio,q:'Listen and draw lines.',scene:norm(q||'bedroom'),objects,script:sc}}
+      const dir=/\/$/.test(say)?(/^(https:\/\/|media\/)/.test(say)?say:'media/'+say):'';
+      const sc=dir?fileScript(dir,objects.filter(o=>o.zone&&!o.example).length):audio?{all:[],segs:[]}:parseScript(say);
+      ex={type:'part1',say,audio,dir,q:'Listen and draw lines.',scene:norm(q||'bedroom'),objects,script:sc}}
     if(ex){ex.row=row;L.exercises.push(ex)}
   });
   return{lessons:lessons.filter(l=>l.exercises.length),problems};
@@ -158,10 +159,10 @@ function fillVoices(sel){sel.innerHTML='<option value="">Best voice (automatic)<
 function audioBar(ex){
   if(ex.type==='part1'&&!ex.audio){
     const box=document.createElement('div');box.className='audio';
-    if(!synth){box.innerHTML='<span class="nosound">This device can\'t play the voice. Ask your teacher to read it.</span>';return box}
+    if(!synth&&!ex.dir){box.innerHTML='<span class="nosound">This device can\'t play the voice. Ask your teacher to read it.</span>';return box}
     box.innerHTML=`<button class="play" data-s="all">${pic('play')}Play the test</button>${ex.script.segs.map((g,i)=>`<button data-s="${i}">${g.label==='Example'?'Example':'Number '+esc(g.label)}</button>`).join('')}<button data-s="stop">Stop</button><label>Speed <input type="range" min="0.5" max="1.3" step="0.1" value="${S.rate}" aria-label="Speed"></label>`;
-    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(k==='stop')return stopSound();playLines(k==='all'?ex.script.all:ex.script.segs[+k].lines)});
-    box.querySelector('input').oninput=e=>{S.rate=+e.target.value;save()};
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(k==='stop')return stopSound();(ex.dir?playFiles:playLines)(k==='all'?ex.script.all:ex.script.segs[+k].lines)});
+    box.querySelector('input').oninput=e=>{S.rate=+e.target.value;save();if(player)player.playbackRate=S.rate};
     return box;
   }
   const box=document.createElement('div');box.className='audio';
@@ -296,6 +297,25 @@ function parseScript(text){
 const MALE=/\b(daniel|david|guy|george|ryan|thomas|arthur|oliver|male|mark|james|brian|matthew|christopher|eric|roger|aaron|tom|alex|gordon|lee|rishi|william)\b/i;
 const FEMALE=/\b(samantha|serena|sonia|libby|aria|jenny|karen|moira|kate|susan|zira|hazel|female|tessa|fiona|victoria|allison|ava|emma|amy|joanna|salli|kimberly|ivy|natasha|catherine|martha|stephanie|maisie|olivia)\b/i;
 function voiceFor(role){const m=role==='MAN'||role==='BOY';const want=m?MALE:FEMALE,not=m?FEMALE:MALE;return voices.find(v=>want.test(v.name)&&!not.test(v.name))||null}
+/* Part 1 from recorded parts: Listen is a folder like bedroom/audio/ holding intro, example, line, 1..5, again and end (.mp3) */
+function fileScript(dir,n){
+  const f=k=>({file:dir+k+'.mp3'}),nums=Array.from({length:n},(_,i)=>String(i+1));
+  const seq=[f('intro'),{pause:500},f('example'),{pause:1500},f('line'),{pause:1000}];
+  nums.forEach(k=>seq.push(f(k),{pause:5000}));
+  seq.push(f('again'),{pause:2000});
+  nums.forEach(k=>seq.push(f(k),{pause:5000}));
+  seq.push(f('end'));
+  return{all:seq,segs:[{label:'Example',lines:[f('example')]}].concat(nums.map(k=>({label:k,lines:[f(k)]})))};
+}
+function playFiles(list){
+  stopSound();const tok=playTok;let i=0;
+  const next=()=>{if(tok!==playTok||i>=list.length)return;const L=list[i++];
+    if(L.pause){setTimeout(next,L.pause);return}
+    const a=new Audio(L.file);player=a;a.playbackRate=S.rate;a.preservesPitch=true;
+    a.onended=()=>{if(player===a)player=null;next()};a.onerror=()=>setTimeout(next,300);
+    a.play().catch(()=>setTimeout(next,300))};
+  next();
+}
 function playLines(lines,rate){
   stopSound();if(!synth)return;const tok=playTok;let i=0;
   const vm=voiceFor('MAN'),vg=voiceFor('GIRL'),fb=pickVoice();

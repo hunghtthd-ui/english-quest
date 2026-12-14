@@ -1,0 +1,31 @@
+The words of the bedroom recording (made on Text2Speech Pro, GIRL = Leda, MAN = Fenrir).
+The parts: intro, example, line, 1 to 5, again, end.
+
+GIRL: Hello. This is the Starters Listening Test.
+GIRL: Part 1. Look at Part 1. Now look at the picture. Listen and look. There is one example.
+MAN: The teddy is on the bed.
+GIRL: Pardon? Where?
+MAN: The teddy is on the bed.
+GIRL: Can you see the line? This is an example. Now you listen and draw lines.
+GIRL: 1
+MAN: The ball is under the chair.
+GIRL: Sorry?
+MAN: The ball is under the chair.
+GIRL: 2
+MAN: The banana is in the box.
+GIRL: Pardon? What's in the box?
+MAN: The banana.
+GIRL: 3
+MAN: The doll is in front of the cupboard.
+GIRL: Where?
+MAN: In front of the cupboard.
+GIRL: 4
+MAN: The cake is on the bookcase.
+GIRL: Where's the cake?
+MAN: On the bookcase.
+GIRL: 5
+MAN: The robot is between the lamp and the window.
+GIRL: Where?
+MAN: Between the lamp and the window.
+GIRL: Now listen to Part 1 again.
+GIRL: That is the end of Part 1.
