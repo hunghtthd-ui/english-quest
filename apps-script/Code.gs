@@ -5,6 +5,8 @@
  *    including the bedroom Part 1 test).
  * 2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
  * 3. Copy the web app address and send it to Claude.
+ *
+ * @OnlyCurrentDoc  (the helper can only open this one spreadsheet)
  */
 const TABS = {
   Lessons: ['Book', 'Unit', 'Lesson', 'Title', 'Level', 'Type', 'Listen', 'Question', 'Choices', 'Answer'],
