@@ -34,8 +34,8 @@ If a row has a mistake, the site skips it and the Teacher page lists the row num
 
 ## Scores
 
-- **Results tab:** one row for every finished lesson.
-- **Progress tab:** each child's number of lessons and average score, worked out for you.
+- **Results tab:** one row for every finished lesson. A child who makes a mistake sees it marked and can try again, up to three tries, and gets full stars once it's right. The **Score (first try)** column only counts answers that were right the first time, and **Right first time** shows it for each exercise, like `1: 4/5` (4 of the 5 lines right on the first check).
+- **Progress tab:** each child's number of lessons and average first-try score, worked out for you.
 
 ## Sound and pictures
 

@@ -12,7 +12,7 @@ const TABS = {
   Lessons: ['Book', 'Unit', 'Lesson', 'Title', 'Level', 'Type', 'Listen', 'Question', 'Choices', 'Answer'],
   Classes: ['Class', 'Books'],
   Students: ['Class', 'Name'],
-  Results: ['Time', 'Class', 'Student', 'Book', 'Unit', 'Lesson', 'Title', 'Stars', 'Max stars', 'Score', 'Stars per exercise']
+  Results: ['Time', 'Class', 'Student', 'Book', 'Unit', 'Lesson', 'Title', 'Stars', 'Max stars', 'Score (first try)', 'Stars per exercise', 'Right first time']
 };
 
 function setup() {
@@ -20,11 +20,9 @@ function setup() {
   Object.keys(TABS).forEach(name => {
     let sh = ss.getSheetByName(name);
     if (!sh) sh = ss.insertSheet(name);
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(TABS[name]);
-      sh.getRange(1, 1, 1, TABS[name].length).setFontWeight('bold').setBackground('#d6eeff');
-      sh.setFrozenRows(1);
-    }
+    // Write the headings every time, so a new column appears in an older sheet too.
+    sh.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold').setBackground('#d6eeff');
+    sh.setFrozenRows(1);
   });
   const les = ss.getSheetByName('Lessons');
   if (les.getLastRow() === 1) les.getRange(2, 1, START_LESSONS.length, 10).setValues(START_LESSONS);
@@ -51,8 +49,12 @@ function doPost(e) {
   try {
     const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Results');
     const stars = Number(d.stars) || 0, max = Number(d.max) || 0;
+    // The score counts an answer as right only if it was right the first time.
+    // Stars are what the child sees: full stars once they correct a mistake.
+    const right = Number(d.right), total = Number(d.total);
+    const score = total > 0 ? right / total : (max ? stars / max : 0);
     sh.appendRow([new Date(d.time || Date.now()), clean_(d.cls), clean_(d.name), clean_(d.book), clean_(d.unit),
-      clean_(d.lesson), clean_(d.title), stars, max, max ? stars / max : 0, clean_(d.detail)]);
+      clean_(d.lesson), clean_(d.title), stars, max, score, clean_(d.detail), clean_(d.first)]);
   } finally {
     lock.releaseLock();
   }

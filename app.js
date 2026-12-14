@@ -174,6 +174,8 @@ function audioBar(ex){
   return box;
 }
 
+/* Right-first-time marks for the teacher: each check() calls mark(right, total) */
+let MARK=null;const mark=(r,t)=>{MARK={r,t}};
 /* ---------- Exercise types ----------
    Each returns {el, check()→true/false/null(not finished), reveal(), auto?}.
    To add a new type later: add a function here and a line in typeOf(). */
@@ -183,14 +185,14 @@ choose(ex,ctx){
   el.innerHTML=ex.options.map((o,i)=>`<button class="opt" data-i="${i}" aria-label="${label(o)}">${thing(o)}</button>`).join('');
   let sel=null;
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;ctx.check()});
-  return{el,auto:true,check(){if(sel===null)return null;const b=el.children[sel];if(sel===ex.answer){b.classList.add('right');return true}b.classList.add('wrong');b.disabled=true;return false},reveal(){el.children[ex.answer].classList.add('right');el.querySelectorAll('button').forEach(b=>b.disabled=true)}};
+  return{el,auto:true,check(){if(sel===null)return null;const b=el.children[sel];mark(sel===ex.answer?1:0,1);if(sel===ex.answer){b.classList.add('right');return true}b.classList.add('wrong');b.disabled=true;return false},reveal(){el.children[ex.answer].classList.add('right');el.querySelectorAll('button').forEach(b=>b.disabled=true)}};
 },
 fill(ex){
   const el=document.createElement('div');el.className='sent';
   const bits=ex.text.split('___');
   el.innerHTML=bits.map((t,i)=>esc(t)+(i<bits.length-1?`<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${i+1}" class="${ex.text.trim()==='___'?'wide':''}">`:'')).join('');
   const ins=[...el.querySelectorAll('input')];
-  return{el,check(){if(ins.some(i=>!i.value.trim()))return null;let ok=true;ins.forEach((inp,i)=>{const good=ex.answers[i].split('|').some(a=>norm(a)===norm(inp.value));inp.classList.toggle('right',good);inp.classList.toggle('wrong',!good);if(!good)ok=false});return ok},reveal(){ins.forEach((inp,i)=>{inp.value=ex.answers[i].split('|')[0];inp.classList.remove('wrong');inp.classList.add('right');inp.disabled=true})}};
+  return{el,check(){if(ins.some(i=>!i.value.trim()))return null;let ok=true;ins.forEach((inp,i)=>{const good=ex.answers[i].split('|').some(a=>norm(a)===norm(inp.value));inp.classList.toggle('right',good);inp.classList.toggle('wrong',!good);if(!good)ok=false});mark(ins.filter((inp,i)=>ex.answers[i].split('|').some(a=>norm(a)===norm(inp.value))).length,ins.length);return ok},reveal(){ins.forEach((inp,i)=>{inp.value=ex.answers[i].split('|')[0];inp.classList.remove('wrong');inp.classList.add('right');inp.disabled=true})}};
 },
 tfng(ex){
   const el=document.createElement('div');el.className='tf';
@@ -198,7 +200,7 @@ tfng(ex){
   el.innerHTML=ex.items.map((it,i)=>`<div class="row" data-i="${i}"><p>${esc(it.s)}</p>${ch.map(c=>`<button data-v="${c[0]}" aria-pressed="false">${c[1]}</button>`).join('')}</div>`).join('');
   const pick=ex.items.map(()=>null);
   el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{pick[+r.dataset.i]=b.dataset.v;r.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('wrong','right')})}));
-  return{el,check(){if(pick.includes(null))return null;let ok=true;el.querySelectorAll('.row').forEach((r,i)=>{const b=r.querySelector(`[data-v="${pick[i]}"]`);const good=pick[i]===ex.items[i].a;b.classList.toggle('right',good);b.classList.toggle('wrong',!good);if(!good)ok=false});return ok},reveal(){el.querySelectorAll('.row').forEach((r,i)=>{r.querySelectorAll('button').forEach(b=>{b.classList.remove('wrong');b.disabled=true;if(b.dataset.v===ex.items[i].a)b.classList.add('right')})})}};
+  return{el,check(){if(pick.includes(null))return null;let ok=true;el.querySelectorAll('.row').forEach((r,i)=>{const b=r.querySelector(`[data-v="${pick[i]}"]`);const good=pick[i]===ex.items[i].a;b.classList.toggle('right',good);b.classList.toggle('wrong',!good);if(!good)ok=false});mark(ex.items.filter((it,i)=>pick[i]===it.a).length,ex.items.length);return ok},reveal(){el.querySelectorAll('.row').forEach((r,i)=>{r.querySelectorAll('button').forEach(b=>{b.classList.remove('wrong');b.disabled=true;if(b.dataset.v===ex.items[i].a)b.classList.add('right')})})}};
 },
 order(ex){
   const words=ex.sentence.replace(/[.!?]+$/,'').split(/\s+/);
@@ -213,7 +215,7 @@ order(ex){
     bEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{pool.push(built.splice(+b.dataset.k,1)[0]);draw()});
     pEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{built.push(pool.splice(+b.dataset.k,1)[0]);draw()})};
   draw();
-  return{el,check(){if(pool.length)return null;const ok=norm(built.map(p=>p.w).join(' '))===norm(words.join(' '));bEl.classList.add(ok?'right':'wrong');return ok},reveal(){built=words.map((w,i)=>({w,i}));pool=[];draw();bEl.classList.add('right');el.querySelectorAll('button').forEach(b=>b.disabled=true)}};
+  return{el,check(){if(pool.length)return null;const ok=norm(built.map(p=>p.w).join(' '))===norm(words.join(' '));bEl.classList.add(ok?'right':'wrong');mark(ok?1:0,1);return ok},reveal(){built=words.map((w,i)=>({w,i}));pool=[];draw();bEl.classList.add('right');el.querySelectorAll('button').forEach(b=>b.disabled=true)}};
 },
 lines(ex){
   const el=document.createElement('div');el.className='lines';
@@ -225,7 +227,7 @@ lines(ex){
   Rs.forEach((b,r)=>b.onclick=()=>{const old=pairs.indexOf(r);if(old>=0){pairs[old]=null;cls[old]=''}if(selL!==null){pairs[selL]=r;cls[selL]='';selL=null}draw()});
   if(window.ResizeObserver){const lineObs=new ResizeObserver(draw);lineObs.observe(el)}
   el.querySelectorAll('img').forEach(i=>i.addEventListener('load',draw));
-  return{el,check(){if(pairs.includes(null))return null;let ok=true;pairs.forEach((r,i)=>{const g=r===ex.answer[i];cls[i]=g?'ok':'no';if(!g)ok=false});draw();return ok},reveal(){pairs=ex.answer.slice();cls=pairs.map(()=>'ok');draw();el.querySelectorAll('button').forEach(b=>b.disabled=true)}};
+  return{el,check(){if(pairs.includes(null))return null;let ok=true;pairs.forEach((r,i)=>{const g=r===ex.answer[i];cls[i]=g?'ok':'no';if(!g)ok=false});draw();mark(pairs.filter((r,i)=>r===ex.answer[i]).length,pairs.length);return ok},reveal(){pairs=ex.answer.slice();cls=pairs.map(()=>'ok');draw();el.querySelectorAll('button').forEach(b=>b.disabled=true)}};
 },
 colour(ex){
   const el=document.createElement('div');
@@ -235,7 +237,7 @@ colour(ex){
   el.querySelectorAll('.paint button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;el.querySelectorAll('.paint button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   el.querySelectorAll('.part').forEach(p=>p.addEventListener('click',()=>{if(locked)return;filled[p.dataset.id]=cur;p.setAttribute('fill',PAINT[cur]);p.classList.remove('miss')}));
   const part=id=>el.querySelector(`[data-id="${id}"]`);
-  return{el,check(){if(!Object.keys(filled).length)return null;let ok=true;for(const [id,c] of Object.entries(ex.targets)){const g=filled[id]===c;part(id).classList.toggle('miss',!g);if(!g)ok=false}return ok},reveal(){locked=true;for(const [id,c] of Object.entries(ex.targets)){part(id).setAttribute('fill',PAINT[c]);part(id).classList.remove('miss')}}};
+  return{el,check(){if(!Object.keys(filled).length)return null;let ok=true;for(const [id,c] of Object.entries(ex.targets)){const g=filled[id]===c;part(id).classList.toggle('miss',!g);if(!g)ok=false}const tg=Object.entries(ex.targets);mark(tg.filter(([id,c])=>filled[id]===c).length,tg.length);return ok},reveal(){locked=true;for(const [id,c] of Object.entries(ex.targets)){part(id).setAttribute('fill',PAINT[c]);part(id).classList.remove('miss')}}};
 },
 shadow(ex){
   const el=document.createElement('div');el.className='shadow';
@@ -254,7 +256,7 @@ shadow(ex){
     }catch(e){b.textContent='No microphone';b.disabled=true}
   });
   el.querySelectorAll('.pm').forEach(b=>b.onclick=()=>{const c=clips[+b.dataset.i];if(c){stopSound();player=new Audio(c);player.play().catch(()=>{})}});
-  return{el,check(){return did.every(Boolean)?true:null},reveal(){}};
+  return{el,check(){if(!did.every(Boolean))return null;mark(did.length,did.length);return true},reveal(){}};
 }
 };
 
@@ -350,8 +352,9 @@ TYPES.part1=function(ex,ctx){
     const drawn=tested.filter(i=>ends[i]).length,need=ex.objects.filter(o=>!o.example&&o.zone).length;
     if(drawn<need)return null;
     let ok=true;
-    tested.forEach(i=>{const o=ex.objects[i];if(!ends[i]){if(!o.zone)return;ok=false;return}const z=zoneAt(room,ends[i].x,ends[i].y);const g=!!o.zone&&z&&(z.id===o.zone);cls[i]=g?'ok':'no';if(!g)ok=false});
-    draw();return ok},
+    let right=0;
+    tested.forEach(i=>{const o=ex.objects[i];if(!ends[i]){if(!o.zone)return;ok=false;return}const z=zoneAt(room,ends[i].x,ends[i].y);const g=!!o.zone&&z&&(z.id===o.zone);cls[i]=g?'ok':'no';if(g)right++;if(!g)ok=false});
+    draw();mark(right,need);return ok},
    reveal(){locked=true;sel=null;ex.objects.forEach((o,i)=>{if(o.example)return;if(o.zone){const z=room.zones.find(z=>z.id===o.zone);ends[i]={x:z.x+z.w/2,y:z.y+z.h/2};cls[i]='ok'}else{ends[i]=null}});draw()}};
 };
 
@@ -403,7 +406,7 @@ function whoFlow(box,done){
 
 /* ---------- Lesson player ---------- */
 let run=null;
-function startLesson(id){run={lesson:DATA.lessons.find(l=>l.id===id),i:0,stars:[]};if(!run.lesson){run=null;return}showEx();window.scrollTo(0,0)}
+function startLesson(id){run={lesson:DATA.lessons.find(l=>l.id===id),i:0,stars:[],first:[]};if(!run.lesson){run=null;return}showEx();window.scrollTo(0,0)}
 function howText(ex){return{choose:'Listen, then tap the right answer.',fill:'Listen, then type in the box.',tfng:'Listen, then tap an answer for each sentence.',order:'Listen, then tap the words in the right order. Tap a word again to take it back.',lines:'Listen. Tap something on the left, then tap its match on the right to draw a line.',colour:'Listen. Tap a colour, then tap the thing in the picture.',shadow:'Listen to each line and say it out loud.',part1:'Listen. Tap a thing outside the picture, then tap where it goes in the picture to draw a line. Tap the thing twice to take the line away. The first line is the example.'}[ex.type]}
 function showEx(){
   const L=run.lesson,ex=L.exercises[run.i],n=L.exercises.length;
@@ -416,10 +419,11 @@ function showEx(){
   const finish=st=>{done=true;run.stars.push(st);chk.hidden=true;nx.hidden=false;nx.focus()};
   const ctx={check(){
     if(done)return;
-    const r=x.check();
+    MARK=null;const r=x.check();
     if(r===null){say(ex.type==='shadow'?'Say every line, then tap "I said it".':ex.type==='colour'?'Colour the picture first.':'Answer every part first.');return}
     tries++;
-    if(r){const st=ex.type==='shadow'?3:4-tries;say(['Great listening!','Well done!','Super!','You got it!'][Math.floor(Math.random()*4)]+' '+'★'.repeat(st),'good');finish(st)}
+    if(tries===1)run.first.push(MARK||{r:r?1:0,t:1});
+    if(r){const st=3;say(['Great listening!','Well done!','Super!','You got it!'][Math.floor(Math.random()*4)]+' '+'★'.repeat(st),'good');finish(st)}
     else if(tries<3){say(`Not quite. Listen again and try. Try ${tries+1} of 3.`,'bad')}
     else{x.reveal();say('Here is the answer. Listen once more.','bad');finish(0)}
   }};
@@ -431,9 +435,10 @@ function showEx(){
 }
 function summary(){
   const L=run.lesson,got=run.stars.reduce((a,b)=>a+b,0),max=L.exercises.length*3,m=me();
+  const fr=run.first.reduce((a,f)=>a+f.r,0),ft=run.first.reduce((a,f)=>a+f.t,0),firstText=run.first.map((f,i)=>`${i+1}: ${f.r}/${f.t}`).join(' · ');
   const before=badgeList().filter(b=>b.got).map(b=>b.id);
   S.results.push({learner:m.id,name:m.name,cls:m.cls||'',lesson:L.id,title:L.title,stars:got,max,date:day(),at:Date.now()});
-  S.outbox.push({time:new Date().toISOString(),cls:m.cls||'',name:m.name,book:L.book,unit:L.unit,lesson:L.lesson,title:L.title,stars:got,max,detail:run.stars.join(' ')});
+  S.outbox.push({time:new Date().toISOString(),cls:m.cls||'',name:m.name,book:L.book,unit:L.unit,lesson:L.lesson,title:L.title,stars:got,max,detail:run.stars.join(' '),right:fr,total:ft,first:firstText});
   save();flush();
   const fresh=badgeList().filter(b=>b.got&&!before.includes(b.id)),five=Math.round(got/max*5);
   app.innerHTML=`<div class="main"><section class="card big"><div class="stars">${'★'.repeat(five)}<span class="off">${'★'.repeat(5-five)}</span></div><h2>${got===max?'Perfect!':got>=max*0.6?'Well done!':'Good try!'}</h2><p>You got <b>${got}</b> of ${max} stars in ${esc(L.title)}.</p>${fresh.length?`<p><b>New badge${fresh.length>1?'s':''}!</b></p><div class="badges" style="justify-content:center">${fresh.map(badgeHtml).join('')}</div>`:''}<div class="foot" style="justify-content:center"><button id="again">Play again</button><button class="go" id="home">More lessons</button></div></section></div>`;
